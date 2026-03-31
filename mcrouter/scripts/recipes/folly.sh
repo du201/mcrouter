@@ -20,12 +20,19 @@ fi
 
 cd "$PKG_DIR/folly/folly/" || die "cd fail"
 
+rm -rf CMakeCache.txt CMakeFiles
+
 CXXFLAGS="$CXXFLAGS -fPIC" \
+  CPPFLAGS="-I$INSTALL_DIR/include $CPPFLAGS" \
+  LDFLAGS="-L$INSTALL_DIR/lib $LDFLAGS" \
     LD_LIBRARY_PATH="$INSTALL_DIR/lib:$LD_LIBRARY_PATH" \
     LD_RUN_PATH="$INSTALL_DIR/lib:$LD_RUN_PATH" \
     cmake .. \
     -G Ninja \
     -DCMAKE_INSTALL_PREFIX="$INSTALL_DIR" \
-    -DCMAKE_INCLUDE_PATH="$INSTALL_DIR/lib" \
-    -DCMAKE_LIBRARY_PATH="$INSTALL_DIR/lib"
+  -DCMAKE_PREFIX_PATH="$INSTALL_DIR" \
+  -DCMAKE_INCLUDE_PATH="$INSTALL_DIR/include" \
+  -DCMAKE_LIBRARY_PATH="$INSTALL_DIR/lib" \
+  -DCMAKE_IGNORE_PREFIX_PATH="/usr/local" \
+  -Dfmt_DIR="$INSTALL_DIR/lib/cmake/fmt"
 cmake --build . && cmake --install .

@@ -14,6 +14,11 @@ fi
 
 cd "$PKG_DIR/fast_float/build" || die "cd fast_float failed"
 
+rm -rf CMakeCache.txt CMakeFiles
+
 CXXFLAGS="$CXXFLAGS -fPIC" \
-  cmake .. -DCMAKE_INSTALL_PREFIX="$INSTALL_DIR"
+  cmake .. \
+  -DCMAKE_INSTALL_PREFIX="$INSTALL_DIR" \
+  -DCMAKE_PREFIX_PATH="$INSTALL_DIR" \
+  -DCMAKE_IGNORE_PREFIX_PATH="/usr/local"
 cmake --build . && cmake --install .

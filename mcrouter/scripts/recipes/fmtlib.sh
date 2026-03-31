@@ -14,6 +14,12 @@ fi
 
 cd "$PKG_DIR/fmt/build" || die "cd fmt failed"
 
+rm -rf CMakeCache.txt CMakeFiles
+
 CXXFLAGS="$CXXFLAGS -fPIC" \
-  cmake .. -G Ninja -DFMT_TEST=Off -DCMAKE_INSTALL_PREFIX="$INSTALL_DIR"
+  cmake .. -G Ninja \
+  -DFMT_TEST=Off \
+  -DCMAKE_INSTALL_PREFIX="$INSTALL_DIR" \
+  -DCMAKE_PREFIX_PATH="$INSTALL_DIR" \
+  -DCMAKE_IGNORE_PREFIX_PATH="/usr/local"
 cmake --build . && cmake --install .

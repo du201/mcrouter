@@ -21,9 +21,23 @@ fi
 mkdir -p "$PKG_DIR/fbthrift/build"
 cd "$PKG_DIR/fbthrift/build" || die "cd fbthrift failed"
 
+rm -rf CMakeCache.txt CMakeFiles
+
 CXXFLAGS="$CXXFLAGS -fPIC" \
+CPPFLAGS="-I$INSTALL_DIR/include $CPPFLAGS" \
+LDFLAGS="-L$INSTALL_DIR/lib $LDFLAGS" \
+LD_LIBRARY_PATH="$INSTALL_DIR/lib:$LD_LIBRARY_PATH" \
+LD_RUN_PATH="$INSTALL_DIR/lib:$LD_RUN_PATH" \
 cmake .. -G Ninja \
   -DCMAKE_INSTALL_PREFIX="$INSTALL_DIR" \
+  -DCMAKE_PREFIX_PATH="$INSTALL_DIR" \
+  -DCMAKE_INCLUDE_PATH="$INSTALL_DIR/include" \
+  -DCMAKE_LIBRARY_PATH="$INSTALL_DIR/lib" \
+  -DCMAKE_IGNORE_PREFIX_PATH="/usr/local" \
+  -Dfolly_DIR="$INSTALL_DIR/lib/cmake/folly" \
+  -Dfizz_DIR="$INSTALL_DIR/lib/cmake/fizz" \
+  -Dwangle_DIR="$INSTALL_DIR/lib/cmake/wangle" \
+  -Dfmt_DIR="$INSTALL_DIR/lib/cmake/fmt" \
   -DTHRIFT_COMPILER_ONLY=OFF \
   -DTHRIFT_LIB_ONLY=OFF
 cmake --build . && cmake --install .
