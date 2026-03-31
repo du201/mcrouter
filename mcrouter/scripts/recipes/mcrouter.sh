@@ -16,6 +16,8 @@ LD_LIBRARY_PATH="$INSTALL_DIR/lib:$LD_LIBRARY_PATH" \
     FBTHRIFT_BIN="$INSTALL_DIR/bin/" \
     ./configure --prefix="$INSTALL_DIR"
 ragel -G1 -o lib/network/McAsciiParser-gen.cpp lib/network/McAsciiParser.rl
-make -C lib libmcrouter.a $MAKE_ARGS && \
+make -C lib/carbon all $MAKE_ARGS && \
+    make -C lib/network/gen all $MAKE_ARGS && \
+    make -C lib libmcrouter.a $MAKE_ARGS && \
     make mcrouter $MAKE_ARGS && \
     make install-binPROGRAMS $MAKE_ARGS
