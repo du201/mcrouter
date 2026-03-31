@@ -22,6 +22,7 @@ mock_mc_server_LDADD = \
 	-lthriftanyrep \
 	-lthrifttype \
 	-lthrifttyperep \
+	-lthrift_dynamic_value \
 	-lthriftprotocol \
 	-lrpcmetadata \
 	-lthriftmetadata \
@@ -46,6 +47,7 @@ mock_mc_thrift_server_LDADD = \
 	$(top_builddir)/lib/libmcrouter.a \
 	-lthriftcpp2 \
 	-ltransport \
+	-lthrift_dynamic_value \
 	-lthriftprotocol \
 	-lrpcmetadata \
 	-lasync \
@@ -68,6 +70,7 @@ mock_mc_server_dual_LDADD = \
 	$(top_builddir)/lib/libmcrouter.a \
 	-lthriftcpp2 \
 	-ltransport \
+	-lthrift_dynamic_value \
 	-lthriftprotocol \
 	-lrpcmetadata \
 	-lasync \
@@ -111,6 +114,7 @@ mcrouter_network_test_LDADD = \
   $(top_builddir)/lib/libtestmain.la \
   $(top_builddir)/lib/network/libtest_util.a \
   -lthriftcpp2 \
+	-lthrift_dynamic_value \
   -lthriftprotocol \
   -lrpcmetadata \
   -ltransport \

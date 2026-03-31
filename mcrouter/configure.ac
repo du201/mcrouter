@@ -15,11 +15,16 @@ m4_append([mcrouter_version], [mcrouter_version_suffix])
 AC_INIT([mcrouter], [mcrouter_version], mcrouter@fb.com)
 
 AC_ARG_VAR([FBTHRIFT_BIN], [Path to FBThrift compiler])
-AC_CHECK_PROG(have_fbthrift, thrift1, yes, no, path = $FBTHRIFT_BIN)
 AS_IF(
-  [test "x$have_fbthrift" = "xyes"],
-  [FBTHRIFT="$FBTHRIFT_BIN/thrift1 "],
-  [AC_MSG_ERROR([Unable to find FBThrift Compiler])]
+  [test -n "$FBTHRIFT_BIN"],
+  [FBTHRIFT_SEARCH_PATH="$FBTHRIFT_BIN:$PATH"],
+  [FBTHRIFT_SEARCH_PATH="$PATH"]
+)
+AC_PATH_PROGS([FBTHRIFT_COMPILER], [thrift1 thrift], [], [$FBTHRIFT_SEARCH_PATH])
+AS_IF(
+  [test -n "$FBTHRIFT_COMPILER"],
+  [FBTHRIFT="$FBTHRIFT_COMPILER "],
+  [AC_MSG_ERROR([Unable to find FBThrift Compiler (looked for thrift1 and thrift)])]
 )
 AC_SUBST([FBTHRIFT])
 

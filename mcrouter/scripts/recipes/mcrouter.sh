@@ -15,4 +15,7 @@ LD_LIBRARY_PATH="$INSTALL_DIR/lib:$LD_LIBRARY_PATH" \
     CPPFLAGS="-I$INSTALL_DIR/include $CPPFLAGS" \
     FBTHRIFT_BIN="$INSTALL_DIR/bin/" \
     ./configure --prefix="$INSTALL_DIR"
-make $MAKE_ARGS && make install $MAKE_ARGS
+ragel -G1 -o lib/network/McAsciiParser-gen.cpp lib/network/McAsciiParser.rl
+make -C lib libmcrouter.a $MAKE_ARGS && \
+    make mcrouter $MAKE_ARGS && \
+    make install-binPROGRAMS $MAKE_ARGS

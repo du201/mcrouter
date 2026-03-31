@@ -235,6 +235,7 @@ libmcroutercore_a_SOURCES = \
 
 mcrouter_SOURCES = \
   main.cpp \
+  Server.cpp \
   Server-inl.h \
   Server.h \
   ServerOnRequest.h \
@@ -254,6 +255,8 @@ mcrouter_LDADD = \
   libmcroutercore.a \
   lib/libmcrouter.a \
   -lthriftcpp2 \
+  -lthrift_dynamic_value \
+  -lthrift_path \
   -lserverdbginfo \
   -ltransport \
   -lthriftanyrep \

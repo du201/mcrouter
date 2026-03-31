@@ -227,14 +227,14 @@ add_fbthrift_cpp_library(
   mcrouter_common_thrift
   mcrouter/lib/network/gen/Common.thrift
   DEPENDS mcrouter_carbon_thrift
-  OPTIONS stack_arguments sync_methods_return_try deprecated_terse_writes
+  OPTIONS stack_arguments sync_methods_return_try
 )
 
 add_fbthrift_cpp_library(
   mcrouter_memcache_thrift
   mcrouter/lib/network/gen/Memcache.thrift
   DEPENDS mcrouter_common_thrift
-  OPTIONS stack_arguments sync_methods_return_try deprecated_terse_writes
+  OPTIONS stack_arguments sync_methods_return_try
 )
 
 add_fbthrift_cpp_library(
@@ -242,7 +242,7 @@ add_fbthrift_cpp_library(
   mcrouter/lib/network/gen/MemcacheService.thrift
   SERVICES Memcache
   DEPENDS mcrouter_memcache_thrift
-  OPTIONS stack_arguments sync_methods_return_try deprecated_terse_writes
+  OPTIONS stack_arguments sync_methods_return_try
 )
 
 # Add source include directories to thrift targets

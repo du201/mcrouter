@@ -18,8 +18,28 @@ if [[ ! -d "$PKG_DIR/fbthrift" ]]; then
   fi
 fi
 
+mkdir -p "$PKG_DIR/fbthrift/build"
 cd "$PKG_DIR/fbthrift/build" || die "cd fbthrift failed"
 
 CXXFLAGS="$CXXFLAGS -fPIC" \
-cmake .. -G Ninja -DCMAKE_INSTALL_PREFIX="$INSTALL_DIR"
+cmake .. -G Ninja \
+  -DCMAKE_INSTALL_PREFIX="$INSTALL_DIR" \
+  -DTHRIFT_COMPILER_ONLY=OFF \
+  -DTHRIFT_LIB_ONLY=OFF
 cmake --build . && cmake --install .
+
+mkdir -p "$INSTALL_DIR/bin"
+
+if [[ -x "$INSTALL_DIR/bin/thrift1" ]]; then
+  ln -sf "$INSTALL_DIR/bin/thrift1" "$INSTALL_DIR/bin/thrift"
+elif [[ -x "$INSTALL_DIR/bin/thrift" ]]; then
+  ln -sf "$INSTALL_DIR/bin/thrift" "$INSTALL_DIR/bin/thrift1"
+elif [[ -x "$PKG_DIR/fbthrift/build/bin/thrift1" ]]; then
+  ln -sf "$PKG_DIR/fbthrift/build/bin/thrift1" "$INSTALL_DIR/bin/thrift1"
+  ln -sf "$INSTALL_DIR/bin/thrift1" "$INSTALL_DIR/bin/thrift"
+elif [[ -x "$PKG_DIR/fbthrift/build/bin/thrift" ]]; then
+  ln -sf "$PKG_DIR/fbthrift/build/bin/thrift" "$INSTALL_DIR/bin/thrift"
+  ln -sf "$INSTALL_DIR/bin/thrift" "$INSTALL_DIR/bin/thrift1"
+else
+  die "Could not find fbthrift compiler binary (expected thrift1 or thrift)"
+fi
